@@ -1,0 +1,44 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Regular Expressions spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        Reference rows, before any axiom of a construct:
+        markup is the only queue edge. Import https://hiltonroscoe.com/ns/gufo/markup#.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that ontology.
+        The pinned edition is Unicode Technical Standard #18, Unicode Regular
+        Expressions, revision 25, 2025-01-16,
+        https://www.unicode.org/reports/tr18/tr18-25.html.
+        The repository description calls the same report a Unicode Standard Annex.
+        The pinned document calls itself a Unicode Technical Standard. The undated
+        latest URL is not this pin.
+        The Unicode Standard, the latest version, is T4: citation, not an import.
+        UAX #44, UAX #29, UAX #24, UAX #14, UAX #31, and UAX #34 are T4.
+        UAX #15 is T2: the text cites the undated latest, and
+        https://hiltonroscoe.com/ns/gufo/uax15# models revision 58 of 2026-08-12.
+        The spine does not import that ontology and does not subclass its forms.
+        Optional property sources (UTS #10, UTS #35, UTS #39, UTS #46, UTR #51)
+        are T4. POSIX and Perl are T4. None of those ontologies is imported.
+        RFC 5234 is not a reference of the pinned text, so it has no row.
+        The citation-record module is ontology/references.ttl. It imports
+        https://hiltonroscoe.com/ns/gufo/citation# and is not part of this reasoner.
+        uax18:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+uax18:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

@@ -1,0 +1,103 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Citation record. Not loaded by the reasoner.
+# This module imports the citation vocabulary only. It does not import the spine,
+# gUFO, markup, or any referenced specification. A different edition is a citation.
+
+<https://hiltonroscoe.com/ns/gufo/uax18#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    rdfs:label "Unicode regular expressions citation record"@en ;
+    rdfs:comment "Cited editions for Unicode Technical Standard #18, revision 25, 2025-01-16. The citation vocabulary is imported here and not from the spine."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#> cit:modeledEdition "Unicode Technical Standard #18, Unicode Regular Expressions, revision 25, 2025-01-16" .
+
+# --- UAX #15 (T2). Cited edition is not the modeled edition. ---------------
+
+uax18:uax15 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15, Unicode Normalization Forms"@en ;
+    cit:citedEdition "UAX #15, Unicode Normalization Forms, undated latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> ;
+    rdfs:comment "The bibliography cites the undated latest URL. That string is not revision 58. Not an import and not a subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0" .
+
+# --- documents with no modeled ontology (T4) --------------------------------
+
+uax18:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard"@en ;
+    cit:citedEdition "The Unicode Standard, the latest version" ;
+    rdfs:comment "The bibliography points at the undated latest version. No ontology of that standard is imported. No character class is declared in this ontology."@en .
+
+uax18:uax44 a markup:ReferencedPublication ;
+    rdfs:label "UAX #44, Unicode Character Database"@en ;
+    cit:citedEdition "UAX #44, Unicode Character Database, undated latest version" ;
+    rdfs:comment "Property values and matching rules are cited from this annex. No repository models it. Not an import."@en .
+
+uax18:uax29 a markup:ReferencedPublication ;
+    rdfs:label "UAX #29, Unicode Text Segmentation"@en ;
+    cit:citedEdition "UAX #29, Unicode Text Segmentation, undated latest version" ;
+    rdfs:comment "Grapheme and word boundaries are cited from this annex. The repository gufo-uax29 has no ontology. Not an import."@en .
+
+uax18:uax24 a markup:ReferencedPublication ;
+    rdfs:label "UAX #24, Unicode Script Property"@en ;
+    cit:citedEdition "UAX #24, Unicode Script Property, undated latest version" ;
+    rdfs:comment "Script and Script_Extensions are cited from this annex. No ontology is imported."@en .
+
+uax18:uax14 a markup:ReferencedPublication ;
+    rdfs:label "UAX #14, Unicode Line Breaking Algorithm"@en ;
+    cit:citedEdition "UAX #14, Unicode Line Breaking Algorithm, undated latest version" ;
+    rdfs:comment "The line-boundary section points here for the line-breaking algorithm. The newline sequences defined in this technical standard are not that algorithm. No ontology is imported."@en .
+
+uax18:uax31 a markup:ReferencedPublication ;
+    rdfs:label "UAX #31, Unicode Identifier and Pattern Syntax"@en ;
+    cit:citedEdition "UAX #31, Unicode Identifier and Pattern Syntax, undated latest version" ;
+    rdfs:comment "Cited for syntax characters and identifier boundaries. The repository gufo-uax31 has no ontology. Not an import."@en .
+
+uax18:uax34 a markup:ReferencedPublication ;
+    rdfs:label "UAX #34 character-name namespace"@en ;
+    cit:citedEdition "UAX #34, the Unicode namespace for character names, undated" ;
+    rdfs:comment "Name escapes use that namespace. No ontology is imported."@en .
+
+uax18:uax38 a markup:ReferencedPublication ;
+    rdfs:label "UAX #38, Unicode Han Database"@en ;
+    cit:citedEdition "UAX #38, Unicode Han Database (Unihan), undated latest version" ;
+    rdfs:comment "The full-property inventory leaves Unihan properties out. No Unihan class is declared here. Not an import."@en .
+
+uax18:utr51 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Emoji"@en ;
+    cit:citedEdition "UTR #51, Unicode Emoji, undated latest version" ;
+    rdfs:comment "The bibliography names UTR #51. A property section also calls the same report UTS #51. Both point at the undated emoji report. Not an import."@en .
+
+uax18:uts10 a markup:ReferencedPublication ;
+    rdfs:label "UTS #10, Unicode Collation Algorithm"@en ;
+    cit:citedEdition "UTS #10, Unicode Collation Algorithm, undated latest version" ;
+    rdfs:comment "An optional property source. The repository gufo-uax10 has no ontology. Level 1 and Level 2 do not require it. Not an import."@en .
+
+uax18:uts35 a markup:ReferencedPublication ;
+    rdfs:label "UTS #35, Unicode Locale Data Markup Language"@en ;
+    cit:citedEdition "UTS #35, Unicode Locale Data Markup Language, undated latest version" ;
+    rdfs:comment "An optional property source, including exemplar characters. Not an import."@en .
+
+uax18:uts39 a markup:ReferencedPublication ;
+    rdfs:label "UTS #39, Unicode Security Mechanisms"@en ;
+    cit:citedEdition "UTS #39, Unicode Security Mechanisms, undated latest version" ;
+    rdfs:comment "An optional property source. Not an import."@en .
+
+uax18:uts46 a markup:ReferencedPublication ;
+    rdfs:label "UTS #46, Unicode IDNA Compatibility Processing"@en ;
+    cit:citedEdition "UTS #46, Unicode IDNA Compatibility Processing, undated latest version" ;
+    rdfs:comment "An optional property source. Not an import."@en .
+
+uax18:posix a markup:ReferencedPublication ;
+    rdfs:label "POSIX locale definitions"@en ;
+    cit:citedEdition "The Open Group Base Specifications Issue 6, IEEE Std 1003.1, 2004 Edition, Locale chapter" ;
+    rdfs:comment "The compatibility-property annex cites POSIX for one column of recommended assignments. Not an import."@en .
+
+uax18:perl a markup:ReferencedPublication ;
+    rdfs:label "Perl regular expressions"@en ;
+    cit:citedEdition "Perl regular expressions, undated perldoc" ;
+    rdfs:comment "Sample syntax is described as similar to Perl. The sample is not a required language. Not an import."@en .

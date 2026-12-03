@@ -1,0 +1,58 @@
+FILE references/tr18-25.html
+SECTIONS
+unicode-technical-standard-18		Unicode® Technical Standard #18
+unicode-regular-expressions		Unicode Regular Expressions
+summary	unicode-regular-expressions	     Summary    
+status	unicode-regular-expressions	 Status 
+contents	unicode-regular-expressions	     Contents    
+0-introduction	unicode-regular-expressions	    0  Introduction    
+0-1-notation	0-introduction	    0.1  Notation    
+0-1-1-character-classes	0-1-notation	 0.1.1 Character Classes 
+0-1-2-property-examples	0-introduction	0.1.2  Property Examples 
+0-2-conformance	0-introduction	    0.2  Conformance    
+1-basic-unicode-support-level-1	unicode-regular-expressions	    1       Basic Unicode Support: Level 1      
+1-1-hex-notation	1-basic-unicode-support-level-1	    1.1  Hex Notation    
+1-1-1-hex-notation-and-normalization	1-1-hex-notation	    1.1.1  Hex Notation and     Normalization    
+1-2-properties	1-basic-unicode-support-level-1	    1.2  Properties    
+1-2-1-domain-of-properties	1-2-properties	1.2.1  Domain of Properties 
+1-2-2-codomain-of-properties	1-2-properties	1.2.2  Codomain of Properties 
+1-2-3-examples-of-properties	1-2-properties	1.2.3  Examples of Properties 
+1-2-4-property-syntax	1-2-properties	1.2.4  Property Syntax 
+1-2-5-general-category-property	1-2-properties	    1.2.5  General Category Property    
+core-properties	1-2-5-general-category-property	Core Properties
+1-2-6-script-and-script-extensions-properties	1-2-properties	    1.2.6       Script and Script Extensions Properties    
+1-2-7-age	1-2-properties	    1.2.7  Age    
+1-2-8-blocks	1-2-properties	    1.2.8  Blocks    
+1-3-subtraction-and-intersection	1-basic-unicode-support-level-1	    1.3  Subtraction and Intersection    
+1-4-simple-word-boundaries	1-basic-unicode-support-level-1	    1.4  Simple Word Boundaries    
+1-5-simple-loose-matches	1-basic-unicode-support-level-1	    1.5       Simple Loose Matches    
+1-6-line-boundaries	1-basic-unicode-support-level-1	    1.6  Line Boundaries    
+1-7-code-points	1-basic-unicode-support-level-1	    1.7       Code Points    
+2-extended-unicode-support-level-2	unicode-regular-expressions	    2       Extended Unicode Support: Level 2      
+2-1-canonical-equivalents	2-extended-unicode-support-level-2	    2.1       Canonical Equivalents    
+2-2-extended-grapheme-clusters-and-character-classes-with-strings	2-extended-unicode-support-level-2	    2.2     Extended Grapheme Clusters and Character Classes with Strings 
+2-2-1-character-classes-with-strings	2-2-extended-grapheme-clusters-and-character-classes-with-strings	    2.2.1  Character Classes with Strings 
+2-3-default-word-boundaries	2-extended-unicode-support-level-2	    2.3       Default Word Boundaries    
+2-4-default-case-conversion	2-extended-unicode-support-level-2	    2.4       Default Case Conversion    
+2-5-name-properties	2-extended-unicode-support-level-2	    2.5  Name     Properties    
+2-5-1-individually-named-characters	2-5-name-properties	    2.5.1  Individually Named     Characters    
+2-6-wildcards-in-property-values	2-extended-unicode-support-level-2	    2.6  Wildcards     in Property Values    
+2-7-full-properties	2-extended-unicode-support-level-2	    2.7  Full     Properties    
+2-8-optional-properties	2-extended-unicode-support-level-2	2.8  Optional     Properties 
+3-tailored-support-level-3	unicode-regular-expressions	    3  Tailored     Support: Level 3       
+annex-a-character-blocks	unicode-regular-expressions	     Annex A:     Character Blocks    
+annex-b-sample-collation-grapheme-cluster-code	unicode-regular-expressions	     Annex B: Sample     Collation Grapheme Cluster Code    
+annex-c-compatibility-properties	unicode-regular-expressions	     Annex     C: Compatibility Properties    
+annex-d-resolving-character-classes-with-strings-and-complement	unicode-regular-expressions	 Annex D:   Resolving Character Classes with Strings    and Complement 
+creation-and-unary-operations	annex-d-resolving-character-classes-with-strings-and-complement	Creation and Unary Operations
+binary-operations	annex-d-resolving-character-classes-with-strings-and-complement	Binary Operations
+annex-e-notation-for-properties-of-strings	unicode-regular-expressions	           Annex E: Notation for Properties of Strings 
+annex-f-parsing-character-classes	unicode-regular-expressions	 Annex F. Parsing Character Classes 
+storage	annex-f-parsing-character-classes	Storage
+building	annex-f-parsing-character-classes	Building
+examples	building	Examples
+references	unicode-regular-expressions	     References    
+acknowledgments	unicode-regular-expressions	     Acknowledgments    
+modifications	unicode-regular-expressions	     Modifications    
+PRODUCTIONS
+PROVISIONS

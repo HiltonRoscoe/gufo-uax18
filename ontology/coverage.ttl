@@ -1,0 +1,264 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Regular Expressions clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax18:Coverage-unicode-technical-standard-18 a cov:ClauseCoverage ;
+    cov:clauseNumber "unicode-technical-standard-18" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax18:uts18 .
+
+uax18:Coverage-summary a cov:ClauseCoverage ;
+    cov:clauseNumber "summary" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The summary names the subject of the standard. It states no rule an implementation has to meet." .
+
+uax18:Coverage-status a cov:ClauseCoverage ;
+    cov:clauseNumber "status" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax18:uts18 .
+
+uax18:Coverage-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The contents list is a table of headings. It states no rule an implementation has to meet." .
+
+uax18:Coverage-0-introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "0-introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax18:ConformanceLevel .
+
+uax18:Coverage-0-1-notation a cov:ClauseCoverage ;
+    cov:clauseNumber "0-1-notation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The metasyntax is a private notation for examples. The conformance section says an implementation is not required to adopt the sample syntax or the sample API. The extractor found no production." .
+
+uax18:Coverage-0-1-1-character-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "0-1-1-character-classes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The character-class grammar is a sample. The conformance section does not require that grammar. Subtraction and intersection are the requirement individual, not this grammar." .
+
+uax18:Coverage-0-1-2-property-examples a cov:ClauseCoverage ;
+    cov:clauseNumber "0-1-2-property-examples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section says the examples are snapshots from one Unicode version and are not the property assignments. Those assignments are in the character database." .
+
+uax18:Coverage-0-2-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "0-2-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax18:ConformanceLevel, uax18:ConformanceRequirement, uax18:RegularExpressionConformance .
+
+uax18:Coverage-1-1-hex-notation a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-hex-notation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RL1.1 is the requirement individual. The escape grammar in this section is one illustration. The standard does not fix a single escape spelling." .
+
+uax18:Coverage-1-1-1-hex-notation-and-normalization a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-1-hex-notation-and-normalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Normalizing input before a match is optional and uses Unicode normalization. The cited UAX #15 is the undated latest version, which is not revision 58, so that algorithm is cited and not restated." .
+
+uax18:Coverage-1-2-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RL1.2 names properties whose values live in the Unicode character database for the version an implementation claims. This repository does not pin that database, and OWL 2 DL has no place for those code-point tables." .
+
+uax18:Coverage-1-2-1-domain-of-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-1-domain-of-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Which properties apply to code points and which apply to strings is fixed with the character database, not as a closed inventory in this standard." .
+
+uax18:Coverage-1-2-2-codomain-of-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-2-codomain-of-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Value kinds such as catalog, enumeration, and binary belong to the character database. This standard does not freeze them for every Unicode version an implementation may claim." .
+
+uax18:Coverage-1-2-3-examples-of-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-3-examples-of-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The worked examples illustrate property syntax. They are not the assignment of property values." .
+
+uax18:Coverage-1-2-4-property-syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-4-property-syntax" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The property-escape grammar is sample syntax. The conformance section does not require that spelling." .
+
+uax18:Coverage-1-2-5-general-category-property a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-5-general-category-property" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "General_Category values and their abbreviations are published in the character database. A fixed list here would be false of a later Unicode version an implementation is allowed to claim." .
+
+uax18:Coverage-core-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "core-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax18:CoreProperty .
+
+uax18:Coverage-1-2-6-script-and-script-extensions-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-6-script-and-script-extensions-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Script and Script_Extensions values come from UAX #24 and its data file. No ontology models that annex, and the value inventory changes as the Unicode version changes." .
+
+uax18:Coverage-1-2-7-age a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-7-age" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Age property is a derived property in the character database. For a regular expression it means characters assigned in that version or earlier, and this standard does not pin one Unicode version." .
+
+uax18:Coverage-1-2-8-blocks a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-8-blocks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Block names are an enumerated property in the character database. The blocks annex warns that a block is not a script. The block inventory is not copied here." .
+
+uax18:Coverage-1-3-subtraction-and-intersection a cov:ClauseCoverage ;
+    cov:clauseNumber "1-3-subtraction-and-intersection" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Subtraction and intersection are the requirement individual. The complement of a class that contains strings can be an infinite set of strings. OWL 2 DL has no operator for that complement." .
+
+uax18:Coverage-1-4-simple-word-boundaries a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-simple-word-boundaries" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Level 1 word test reads Alphabetic, decimal numbers, and join controls from the character database, and it keeps a nonspacing mark with its base. Those character classes are not declared here." .
+
+uax18:Coverage-1-5-simple-loose-matches a cov:ClauseCoverage ;
+    cov:clauseNumber "1-5-simple-loose-matches" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Simple case folding and simple case conversion read the case data files of the character database. The standard also leaves a choice about closing character classes under case. The tables are not copied into axioms, and this ontology does not pick that choice." .
+
+uax18:Coverage-1-6-line-boundaries a cov:ClauseCoverage ;
+    cov:clauseNumber "1-6-line-boundaries" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The eight newline sequences are individuals of uax18:NewlineSequence. End-of-line matching still has several options the text does not collapse to one behavior, and the line-breaking algorithm is UAX #14, which has no ontology." .
+
+uax18:Coverage-1-7-code-points a cov:ClauseCoverage ;
+    cov:clauseNumber "1-7-code-points" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The requirement individual says matching uses code points through U+10FFFF and that a surrogate pair is one code point. The standard permits and does not require a match of an isolated surrogate, so this ontology does not force either behavior. No character class is declared." .
+
+uax18:Coverage-2-1-canonical-equivalents a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-canonical-equivalents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Canonical equivalence holds when two strings share a canonical decomposition. That decomposition is the UAX #15 algorithm. The cited edition is the undated latest version, not revision 58, so the algorithm is cited and not restated." .
+
+uax18:Coverage-2-2-extended-grapheme-clusters-and-character-classes-with-strings a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-extended-grapheme-clusters-and-character-classes-with-strings" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Extended grapheme clusters are defined by UAX #29, and the standard also points at CLDR boundaries. Neither document is modeled here. The boundary rules are a state machine over the character database." .
+
+uax18:Coverage-2-2-1-character-classes-with-strings a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-1-character-classes-with-strings" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A character class may contain strings. Which strings a property matches comes from the character database and from the emoji report. Complement of such a class is the procedure in the strings annex, which OWL 2 DL cannot state." .
+
+uax18:Coverage-2-3-default-word-boundaries a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-default-word-boundaries" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Default word boundaries are the UAX #29 word-boundary rules. That repository has no ontology, so the rules are not imported and not copied." .
+
+uax18:Coverage-2-4-default-case-conversion a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-default-case-conversion" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Default case conversion uses the Unicode case-mapping tables. Full case-insensitive matching of one character against several was removed from this requirement. The tables are not copied into axioms." .
+
+uax18:Coverage-2-5-name-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-name-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Name matching uses the Name and Name_Alias data and the loose-match rules of UAX #44. The name namespace is UAX #34. Those name tables are not pinned here." .
+
+uax18:Coverage-2-5-1-individually-named-characters a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-1-individually-named-characters" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Code points without a name take labels from the character database, and ideograph and syllable names are computed from that data. This repository does not pin the tables the computation reads." .
+
+uax18:Coverage-2-6-wildcards-in-property-values a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-wildcards-in-property-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Wildcards range over property values in the character database. The examples in this section are tied to one old Unicode version and are not a closed value inventory." .
+
+uax18:Coverage-2-7-full-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-full-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The broader property inventory omits provisional, contributory, obsolete, and deprecated properties, and it changes with the Unicode version. The standard says an implementation follows the version it claims, so a snapshot of the list would be the wrong edition." .
+
+uax18:Coverage-2-8-optional-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "2-8-optional-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Optional properties come from collation, locale data, security mechanisms, IDNA compatibility, and emoji. Level 1 and Level 2 do not require them. Those standards are cited and not imported." .
+
+uax18:Coverage-3-tailored-support-level-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-tailored-support-level-3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section withdraws Level 3. The text says the material last appeared in version 19 of this standard. There is no current level and no requirement left to state." .
+
+uax18:Coverage-annex-a-character-blocks a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-a-character-blocks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The annex explains why block names are a coarse guide and gives examples. The block inventory itself is the character database." .
+
+uax18:Coverage-annex-b-sample-collation-grapheme-cluster-code a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-b-sample-collation-grapheme-cluster-code" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The annex was withdrawn together with Level 3. It no longer states a collation grapheme algorithm." .
+
+uax18:Coverage-annex-c-compatibility-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-c-compatibility-properties" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The table recommends property expressions for traditional names such as alpha and digit, including a POSIX column. The expressions are defined over the character database. POSIX is cited and not imported. The table is not itself a Level 1 or Level 2 requirement." .
+
+uax18:Coverage-annex-d-resolving-character-classes-with-strings-and-complement a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-d-resolving-character-classes-with-strings-and-complement" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Full complement of a finite set of strings is an infinite set, so complement on the outside of a class stays a code-point complement. OWL 2 DL cannot represent that infinite set or the internal complement flag." .
+
+uax18:Coverage-creation-and-unary-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "creation-and-unary-operations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The unary steps toggle a complement flag on a finite internal set that stands for an infinite set of strings. OWL 2 DL has no such flag." .
+
+uax18:Coverage-binary-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "binary-operations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The binary steps combine those flagged sets. The combination table is a procedure over infinite complements, which OWL 2 DL cannot represent." .
+
+uax18:Coverage-annex-e-notation-for-properties-of-strings a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-e-notation-for-properties-of-strings" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Properties of strings use the same property escape as properties of characters, with an alternate escape for implementations that cannot put strings inside a class. Which properties match strings is marked in the property tables, which are not pinned here." .
+
+uax18:Coverage-annex-f-parsing-character-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-f-parsing-character-classes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The annex describes one way to parse a character class and says an implementation may use different code. It is not a required parser." .
+
+uax18:Coverage-storage a cov:ClauseCoverage ;
+    cov:clauseNumber "storage" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The storage sketch is a sample structure for a set of strings. It is not a required API." .
+
+uax18:Coverage-building a cov:ClauseCoverage ;
+    cov:clauseNumber "building" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The parse sketch is one logical walk through a character class. The annex says other parsers are acceptable." .
+
+uax18:Coverage-examples a cov:ClauseCoverage ;
+    cov:clauseNumber "examples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The parse traces are worked examples of that sketch. They are not a required derivation." .
+
+uax18:Coverage-references a cov:ClauseCoverage ;
+    cov:clauseNumber "references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliography names the documents the citation-record module records. It does not add a class." .
+
+uax18:Coverage-acknowledgments a cov:ClauseCoverage ;
+    cov:clauseNumber "acknowledgments" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section names contributors. It states no rule an implementation has to meet." .
+
+uax18:Coverage-modifications a cov:ClauseCoverage ;
+    cov:clauseNumber "modifications" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section summarizes edits since the previous revision. It states no rule an implementation has to meet." .
