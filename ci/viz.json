@@ -1,0 +1,7 @@
+{
+  "title": "Unicode Regular Expressions",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "conformance": "conformance.ttl"
+  }
+}

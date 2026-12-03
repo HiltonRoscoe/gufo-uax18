@@ -1,0 +1,12 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#conformance-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax18#conformance> ;
+    dc:title "gUFO-Unicode Regular Expressions conformance examples"@en ;
+    rdfs:comment "The host publication states the one rule-set. A negative probe lives in the competency catalog, not in this file, so the example stays consistent."@en .
+
+uax18:uts18 markup:defines uax18:unicodeRegularExpressionRules .

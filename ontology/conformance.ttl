@@ -1,0 +1,381 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# gUFO and markup are imported through the spine. No other ontology is imported.
+# UAX #15 is T2. Cited edition: undated latest. Modeled edition: revision 58,
+# 2026-08-12, Unicode 18.0.0. Not an import. Not a subclass. No alignsWith:
+# a conformance requirement is not a normalization form. This owner axiom is
+# false of a requirement: the form class is exactly NFD, NFC, NFKD, and NFKC.
+# The Unicode Standard, UAX #44, UAX #29, UAX #24, UAX #14, UAX #31, UAX #34,
+# UAX #38, UTR #51, UTS #10, UTS #35, UTS #39, UTS #46, POSIX, and Perl are T4.
+# No class from those documents is declared in this namespace.
+# markup:FormalLanguage: no owner axiom is false of the rule-set class.
+# The rule-set is one abstract individual. The sample syntax is not that individual.
+# markup:Constraint: no owner axiom is false of a conformance requirement.
+# A requirement is the same rule for every subject, and it does not itself obtain or fail.
+# Particulars are abstract individuals. Stereotypes are gufo:AbstractIndividualType.
+# None of these classes is a quality, a relator, or an event.
+
+<https://hiltonroscoe.com/ns/gufo/uax18#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax18#> ;
+    dc:title "gUFO-Unicode Regular Expressions conformance"@en ;
+    rdfs:comment "Phase 2. Conformance levels, the requirement inventory, three core properties, and the newline sequences named in the annex."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The rule-set. Narrowing of markup:FormalLanguage.
+# ---------------------------------------------------------------------------
+
+uax18:RegularExpressionConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "Unicode regular-expression conformance"@en ;
+    skos:definition "The rule-set of this technical standard: its conformance levels and the requirements those levels name. A sample regular-expression spelling is not this rule-set."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. The publication that states the rules is an object, not this individual."@en ;
+    cov:clauseNumber "0-2-conformance" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax18:unicodeRegularExpressionRules )
+    ] .
+
+uax18:unicodeRegularExpressionRules a uax18:RegularExpressionConformance , gufo:AbstractIndividual ;
+    rdfs:label "Unicode regular-expression rules"@en ;
+    rdfs:comment "The one rule-set of revision 25. Level 3 is not part of it."@en .
+
+# ---------------------------------------------------------------------------
+# Levels. Closed. Level 3 was withdrawn and is not a member.
+# ---------------------------------------------------------------------------
+
+uax18:ConformanceLevel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "conformance level"@en ;
+    skos:definition "A level of Unicode support an implementation can claim for regular-expression matching."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The annex defines two current levels and no third. The set is closed."@en ;
+    cov:clauseNumber "0-introduction" ;
+    cov:clauseNumber "0-2-conformance" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax18:level1 uax18:level2 )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax18:level1 uax18:level2 ) .
+
+uax18:level1 a uax18:ConformanceLevel , gufo:AbstractIndividual ;
+    rdfs:label "Level 1"@en ;
+    rdfs:comment "Basic Unicode support. Matching treats code points as the units and does not depend on a language or a country."@en .
+
+uax18:level2 a uax18:ConformanceLevel , gufo:AbstractIndividual ;
+    rdfs:label "Level 2"@en ;
+    rdfs:comment "Extended Unicode support. The Level 1 rules still hold, and the engine also accounts for grapheme clusters, default word boundaries, and canonical equivalence. It remains independent of language and country."@en .
+
+# ---------------------------------------------------------------------------
+# Requirements. Narrowing of markup:Constraint.
+# ---------------------------------------------------------------------------
+
+uax18:ConformanceRequirement a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "conformance requirement"@en ;
+    skos:definition "A rule an implementation meets when it claims conformance. The same rule applies to every implementation. The rule itself does not succeed or fail."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of markup:Constraint is false of this class. The set is the clauses and RL items the conformance section names, including the partial-claim clause, and no others."@en ;
+    cov:clauseNumber "0-2-conformance" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax18:c0VersionIdentification
+            uax18:rl11HexNotation
+            uax18:rl12Properties
+            uax18:rl12aCompatibilityProperties
+            uax18:rl13SubtractionAndIntersection
+            uax18:rl14SimpleWordBoundaries
+            uax18:rl15SimpleLooseMatches
+            uax18:rl16LineBoundaries
+            uax18:rl17SupplementaryCodePoints
+            uax18:rl21CanonicalEquivalents
+            uax18:rl22ExtendedGraphemeClusters
+            uax18:rl23DefaultWordBoundaries
+            uax18:rl24DefaultCaseConversion
+            uax18:rl25NameProperties
+            uax18:rl26WildcardsInPropertyValues
+            uax18:rl27FullProperties
+            uax18:c4PartialConformance
+        )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        uax18:c0VersionIdentification
+        uax18:rl11HexNotation
+        uax18:rl12Properties
+        uax18:rl12aCompatibilityProperties
+        uax18:rl13SubtractionAndIntersection
+        uax18:rl14SimpleWordBoundaries
+        uax18:rl15SimpleLooseMatches
+        uax18:rl16LineBoundaries
+        uax18:rl17SupplementaryCodePoints
+        uax18:rl21CanonicalEquivalents
+        uax18:rl22ExtendedGraphemeClusters
+        uax18:rl23DefaultWordBoundaries
+        uax18:rl24DefaultCaseConversion
+        uax18:rl25NameProperties
+        uax18:rl26WildcardsInPropertyValues
+        uax18:rl27FullProperties
+        uax18:c4PartialConformance
+    ) .
+
+uax18:requires a owl:ObjectProperty ;
+    rdfs:label "requires"@en ;
+    skos:definition "Relates a conformance level to a requirement a claim of that level has to meet."@en ;
+    rdfs:domain uax18:ConformanceLevel ;
+    rdfs:range uax18:ConformanceRequirement ;
+    rdfs:comment "A level does not require the partial-claim clause. That clause applies to a claim that is not a full level."@en .
+
+uax18:c0VersionIdentification a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "version identification"@en ;
+    rdfs:comment "A claim names which revision of this technical standard it uses and which version of the Unicode Standard it supports."@en .
+
+uax18:rl11HexNotation a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL1.1 hex notation"@en ;
+    rdfs:comment "An implementation can name any Unicode code point in hexadecimal. The annex does not fix one escape spelling."@en .
+
+uax18:rl12Properties a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL1.2 properties"@en ;
+    rdfs:comment "An implementation supports the properties this requirement names, taking values from the Unicode character database of the version it claims."@en .
+
+uax18:rl12aCompatibilityProperties a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL1.2a compatibility properties"@en ;
+    rdfs:comment "An implementation supports the traditional character-class names by the assignments the compatibility annex recommends."@en .
+
+uax18:rl13SubtractionAndIntersection a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL1.3 subtraction and intersection"@en ;
+    rdfs:comment "An implementation can subtract one character class from another and can intersect character classes."@en .
+
+uax18:rl14SimpleWordBoundaries a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL1.4 simple word boundaries"@en ;
+    rdfs:comment "A Level 1 word test treats alphabetic characters, decimal numbers, and the two join controls as word characters, and it keeps a nonspacing mark with its base."@en .
+
+uax18:rl15SimpleLooseMatches a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL1.5 simple loose matches"@en ;
+    rdfs:comment "Where an implementation matches without regard to case, or converts case, it follows simple default Unicode case folding and says whether classes are closed under that folding."@en .
+
+uax18:rl16LineBoundaries a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL1.6 line boundaries"@en ;
+    rdfs:comment "Where an implementation tests line boundaries, it recognizes the newline sequences named in this ontology, not only CR, LF, and CRLF."@en .
+
+uax18:rl17SupplementaryCodePoints a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL1.7 supplementary code points"@en ;
+    rdfs:comment "Matching uses Unicode code points through U+10FFFF. A leading surrogate followed by a trailing surrogate counts as one code point."@en .
+
+uax18:rl21CanonicalEquivalents a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL2.1 canonical equivalents"@en ;
+    rdfs:comment "Matching can treat two strings as the same when they share a canonical decomposition. That decomposition is not restated here."@en .
+
+uax18:rl22ExtendedGraphemeClusters a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL2.2 extended grapheme clusters"@en ;
+    rdfs:comment "An implementation can match extended grapheme clusters and can place strings, not only single code points, in a character class."@en .
+
+uax18:rl23DefaultWordBoundaries a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL2.3 default word boundaries"@en ;
+    rdfs:comment "Word boundaries follow the default Unicode word-boundary rules rather than the Level 1 letter test alone."@en .
+
+uax18:rl24DefaultCaseConversion a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL2.4 default case conversion"@en ;
+    rdfs:comment "Case conversion uses the default Unicode case mappings. Matching one character against a sequence of several under full case folding is outside this requirement."@en .
+
+uax18:rl25NameProperties a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL2.5 name properties"@en ;
+    rdfs:comment "An implementation can select a character by its Unicode name or by a name alias."@en .
+
+uax18:rl26WildcardsInPropertyValues a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL2.6 wildcards in property values"@en ;
+    rdfs:comment "A property test can use a wildcard in the property value."@en .
+
+uax18:rl27FullProperties a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "RL2.7 full properties"@en ;
+    rdfs:comment "An implementation supports the broader property inventory this annex recommends for the Unicode version it claims, beyond the Level 1 subset."@en .
+
+uax18:c4PartialConformance a uax18:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "partial conformance"@en ;
+    rdfs:comment "A claim that does not cover a whole level says which levels are fully supported and which further features are supported."@en .
+
+# Level 1 requires version identification and RL1.1 through RL1.7, including RL1.2a.
+# It does not require any RL2 item, and it does not require the partial-claim clause.
+uax18:level1 a [
+        a owl:Restriction ;
+        owl:onProperty uax18:requires ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:oneOf (
+                uax18:c0VersionIdentification
+                uax18:rl11HexNotation
+                uax18:rl12Properties
+                uax18:rl12aCompatibilityProperties
+                uax18:rl13SubtractionAndIntersection
+                uax18:rl14SimpleWordBoundaries
+                uax18:rl15SimpleLooseMatches
+                uax18:rl16LineBoundaries
+                uax18:rl17SupplementaryCodePoints
+            )
+        ]
+    ] ;
+    uax18:requires
+        uax18:c0VersionIdentification ,
+        uax18:rl11HexNotation ,
+        uax18:rl12Properties ,
+        uax18:rl12aCompatibilityProperties ,
+        uax18:rl13SubtractionAndIntersection ,
+        uax18:rl14SimpleWordBoundaries ,
+        uax18:rl15SimpleLooseMatches ,
+        uax18:rl16LineBoundaries ,
+        uax18:rl17SupplementaryCodePoints .
+
+# Level 2 requires everything Level 1 requires, plus RL2.1 through RL2.7.
+uax18:level2 a [
+        a owl:Restriction ;
+        owl:onProperty uax18:requires ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:oneOf (
+                uax18:c0VersionIdentification
+                uax18:rl11HexNotation
+                uax18:rl12Properties
+                uax18:rl12aCompatibilityProperties
+                uax18:rl13SubtractionAndIntersection
+                uax18:rl14SimpleWordBoundaries
+                uax18:rl15SimpleLooseMatches
+                uax18:rl16LineBoundaries
+                uax18:rl17SupplementaryCodePoints
+                uax18:rl21CanonicalEquivalents
+                uax18:rl22ExtendedGraphemeClusters
+                uax18:rl23DefaultWordBoundaries
+                uax18:rl24DefaultCaseConversion
+                uax18:rl25NameProperties
+                uax18:rl26WildcardsInPropertyValues
+                uax18:rl27FullProperties
+            )
+        ]
+    ] ;
+    uax18:requires
+        uax18:c0VersionIdentification ,
+        uax18:rl11HexNotation ,
+        uax18:rl12Properties ,
+        uax18:rl12aCompatibilityProperties ,
+        uax18:rl13SubtractionAndIntersection ,
+        uax18:rl14SimpleWordBoundaries ,
+        uax18:rl15SimpleLooseMatches ,
+        uax18:rl16LineBoundaries ,
+        uax18:rl17SupplementaryCodePoints ,
+        uax18:rl21CanonicalEquivalents ,
+        uax18:rl22ExtendedGraphemeClusters ,
+        uax18:rl23DefaultWordBoundaries ,
+        uax18:rl24DefaultCaseConversion ,
+        uax18:rl25NameProperties ,
+        uax18:rl26WildcardsInPropertyValues ,
+        uax18:rl27FullProperties .
+
+# ---------------------------------------------------------------------------
+# Three core properties defined in this annex, beside General_Category.
+# ---------------------------------------------------------------------------
+
+uax18:CoreProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "core property"@en ;
+    skos:definition "One of the three binary properties this annex defines next to General_Category: Any, Assigned, and ASCII."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. These three are not General_Category values. The set is closed. Assigned's extension still depends on the Unicode version an implementation claims, so no character is declared."@en ;
+    cov:clauseNumber "core-properties" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax18:any uax18:assigned uax18:ascii )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax18:any uax18:assigned uax18:ascii ) .
+
+uax18:any a uax18:CoreProperty , gufo:AbstractIndividual ;
+    rdfs:label "Any"@en ;
+    rdfs:comment "The property whose extension is every Unicode code point."@en .
+
+uax18:assigned a uax18:CoreProperty , gufo:AbstractIndividual ;
+    rdfs:label "Assigned"@en ;
+    rdfs:comment "The property whose extension is every assigned character of the Unicode version an implementation claims, including private-use characters."@en .
+
+uax18:ascii a uax18:CoreProperty , gufo:AbstractIndividual ;
+    rdfs:label "ASCII"@en ;
+    rdfs:comment "The property whose extension is the code points from U+0000 through U+007F."@en .
+
+# ---------------------------------------------------------------------------
+# Newline sequences named by the line-boundary section. The leaf stays
+# recorded: end-of-line matching still has several options, and UAX #14 is
+# a different algorithm.
+# ---------------------------------------------------------------------------
+
+uax18:NewlineSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "newline sequence"@en ;
+    skos:definition "A sequence the annex lists as a line boundary for a regular-expression line test."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Eight sequences, and no ninth. A sequence is not a character class and not a conformance level."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax18:newlineLf
+            uax18:newlineVt
+            uax18:newlineFf
+            uax18:newlineCr
+            uax18:newlineNel
+            uax18:newlineLineSeparator
+            uax18:newlineParagraphSeparator
+            uax18:newlineCrlf
+        )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        uax18:newlineLf
+        uax18:newlineVt
+        uax18:newlineFf
+        uax18:newlineCr
+        uax18:newlineNel
+        uax18:newlineLineSeparator
+        uax18:newlineParagraphSeparator
+        uax18:newlineCrlf
+    ) .
+
+uax18:newlineLf a uax18:NewlineSequence , gufo:AbstractIndividual ;
+    rdfs:label "LF"@en ;
+    rdfs:comment "The line-feed sequence, U+000A."@en .
+
+uax18:newlineVt a uax18:NewlineSequence , gufo:AbstractIndividual ;
+    rdfs:label "VT"@en ;
+    rdfs:comment "The vertical-tab sequence, U+000B."@en .
+
+uax18:newlineFf a uax18:NewlineSequence , gufo:AbstractIndividual ;
+    rdfs:label "FF"@en ;
+    rdfs:comment "The form-feed sequence, U+000C."@en .
+
+uax18:newlineCr a uax18:NewlineSequence , gufo:AbstractIndividual ;
+    rdfs:label "CR"@en ;
+    rdfs:comment "The carriage-return sequence, U+000D."@en .
+
+uax18:newlineNel a uax18:NewlineSequence , gufo:AbstractIndividual ;
+    rdfs:label "NEL"@en ;
+    rdfs:comment "The next-line sequence, U+0085."@en .
+
+uax18:newlineLineSeparator a uax18:NewlineSequence , gufo:AbstractIndividual ;
+    rdfs:label "line separator"@en ;
+    rdfs:comment "The line-separator sequence, U+2028."@en .
+
+uax18:newlineParagraphSeparator a uax18:NewlineSequence , gufo:AbstractIndividual ;
+    rdfs:label "paragraph separator"@en ;
+    rdfs:comment "The paragraph-separator sequence, U+2029."@en .
+
+uax18:newlineCrlf a uax18:NewlineSequence , gufo:AbstractIndividual ;
+    rdfs:label "CRLF"@en ;
+    rdfs:comment "The two-code-point sequence of carriage return followed by line feed."@en .

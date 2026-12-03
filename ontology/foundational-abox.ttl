@@ -1,0 +1,20 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax18#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Regular Expressions spine examples"@en ;
+    rdfs:comment "The host publication. This module declares no domain class. Citations of other documents are in ontology/references.ttl, outside this reasoner."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+
+# The host is a normative publication in the host role. Not a new publication kind.
+uax18:uts18 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "UTS #18 revision 25"@en ;
+    cov:clauseNumber "unicode-technical-standard-18" ;
+    cov:clauseNumber "status" ;
+    rdfs:comment "Unicode Technical Standard #18, Unicode Regular Expressions, revision 25, dated 2025-01-16. The repository description still says Unicode Standard Annex #18. The pinned document does not. The undated latest URL is not this edition."@en .

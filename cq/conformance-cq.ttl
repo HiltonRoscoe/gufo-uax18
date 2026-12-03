@@ -1,0 +1,170 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#conformance-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Regular Expressions conformance questions"@en ;
+    rdfs:comment "Positive: the two levels, the requirement counts, the three core properties, the eight newline sequences, and the one rule-set. Negative: a further level, a Level 2 requirement on Level 1, a fourth core property, a ninth newline sequence, or a second rule-set makes the ontology inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-spine-imports> a cq:Question ;
+    cq:id "spine-imports-two" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        SELECT ?imported WHERE {
+            <https://hiltonroscoe.com/ns/gufo/uax18#> owl:imports ?imported .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-two-levels> a cq:Question ;
+    cq:id "two-conformance-levels" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX uax18: <https://hiltonroscoe.com/ns/gufo/uax18#>
+        SELECT ?level WHERE {
+            VALUES ?level { uax18:level1 uax18:level2 }
+            ?level a uax18:ConformanceLevel .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-levels-abstract> a cq:Question ;
+    cq:id "levels-are-abstract-individuals" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax18: <https://hiltonroscoe.com/ns/gufo/uax18#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            uax18:level1 a gufo:AbstractIndividual .
+            uax18:level2 a gufo:AbstractIndividual .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-level1-count> a cq:Question ;
+    cq:id "level-1-requirement-count" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 9 ;
+    cq:sparql """
+        PREFIX uax18: <https://hiltonroscoe.com/ns/gufo/uax18#>
+        SELECT ?requirement WHERE {
+            uax18:level1 uax18:requires ?requirement .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-level2-has-canonical> a cq:Question ;
+    cq:id "level-2-requires-canonical-equivalents" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax18: <https://hiltonroscoe.com/ns/gufo/uax18#>
+        ASK { uax18:level2 uax18:requires uax18:rl21CanonicalEquivalents . }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-rules> a cq:Question ;
+    cq:id "one-rule-set" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax18: <https://hiltonroscoe.com/ns/gufo/uax18#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            uax18:uts18 markup:defines uax18:unicodeRegularExpressionRules .
+            uax18:unicodeRegularExpressionRules a markup:FormalLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-core> a cq:Question ;
+    cq:id "three-core-properties" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax18: <https://hiltonroscoe.com/ns/gufo/uax18#>
+        SELECT ?property WHERE {
+            VALUES ?property { uax18:any uax18:assigned uax18:ascii }
+            ?property a uax18:CoreProperty .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-newlines> a cq:Question ;
+    cq:id "eight-newline-sequences" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 8 ;
+    cq:sparql """
+        PREFIX uax18: <https://hiltonroscoe.com/ns/gufo/uax18#>
+        SELECT ?sequence WHERE {
+            VALUES ?sequence {
+                uax18:newlineLf uax18:newlineVt uax18:newlineFf uax18:newlineCr
+                uax18:newlineNel uax18:newlineLineSeparator
+                uax18:newlineParagraphSeparator uax18:newlineCrlf
+            }
+            ?sequence a uax18:NewlineSequence .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-third-level> a cq:Question ;
+    cq:id "third-conformance-level" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax18:level3 a uax18:ConformanceLevel ;
+    owl:differentFrom uax18:level1, uax18:level2 .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-level1-rl2> a cq:Question ;
+    cq:id "level-1-excludes-level-2-requirement" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax18:requires a owl:ObjectProperty .
+uax18:level1 uax18:requires uax18:rl21CanonicalEquivalents .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-level1-partial> a cq:Question ;
+    cq:id "level-1-excludes-partial-claim" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax18:requires a owl:ObjectProperty .
+uax18:level1 uax18:requires uax18:c4PartialConformance .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-fourth-core> a cq:Question ;
+    cq:id "fourth-core-property" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax18:notACoreProperty a uax18:CoreProperty ;
+    owl:differentFrom uax18:any, uax18:assigned, uax18:ascii .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-ninth-newline> a cq:Question ;
+    cq:id "ninth-newline-sequence" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax18:notANewline a uax18:NewlineSequence ;
+    owl:differentFrom uax18:newlineLf, uax18:newlineVt, uax18:newlineFf, uax18:newlineCr, uax18:newlineNel, uax18:newlineLineSeparator, uax18:newlineParagraphSeparator, uax18:newlineCrlf .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#cq-second-rules> a cq:Question ;
+    cq:id "second-rule-set" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax18:otherRules a uax18:RegularExpressionConformance ;
+    owl:differentFrom uax18:unicodeRegularExpressionRules .""" .

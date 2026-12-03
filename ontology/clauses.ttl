@@ -1,0 +1,366 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Regular Expressions clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for UTS #18 revision 25. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax18:Clause-unicode-technical-standard-18 a cov:Clause ;
+    cov:clauseNumber "unicode-technical-standard-18" ;
+    cov:clauseTitle "Unicode Technical Standard #18" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-summary a cov:Clause ;
+    cov:clauseNumber "summary" ;
+    cov:clauseTitle "Summary" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-status a cov:Clause ;
+    cov:clauseNumber "status" ;
+    cov:clauseTitle "Status" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-contents a cov:Clause ;
+    cov:clauseNumber "contents" ;
+    cov:clauseTitle "Contents" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-0-introduction a cov:Clause ;
+    cov:clauseNumber "0-introduction" ;
+    cov:clauseTitle "0 Introduction" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-0-1-notation a cov:Clause ;
+    cov:clauseNumber "0-1-notation" ;
+    cov:clauseTitle "0.1 Notation" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-0-1-1-character-classes a cov:Clause ;
+    cov:clauseNumber "0-1-1-character-classes" ;
+    cov:clauseTitle "0.1.1 Character Classes" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-0-1-2-property-examples a cov:Clause ;
+    cov:clauseNumber "0-1-2-property-examples" ;
+    cov:clauseTitle "0.1.2 Property Examples" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-0-2-conformance a cov:Clause ;
+    cov:clauseNumber "0-2-conformance" ;
+    cov:clauseTitle "0.2 Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-1-hex-notation a cov:Clause ;
+    cov:clauseNumber "1-1-hex-notation" ;
+    cov:clauseTitle "1.1 Hex Notation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-1-1-hex-notation-and-normalization a cov:Clause ;
+    cov:clauseNumber "1-1-1-hex-notation-and-normalization" ;
+    cov:clauseTitle "1.1.1 Hex Notation and Normalization" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-properties a cov:Clause ;
+    cov:clauseNumber "1-2-properties" ;
+    cov:clauseTitle "1.2 Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-1-domain-of-properties a cov:Clause ;
+    cov:clauseNumber "1-2-1-domain-of-properties" ;
+    cov:clauseTitle "1.2.1 Domain of Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-2-codomain-of-properties a cov:Clause ;
+    cov:clauseNumber "1-2-2-codomain-of-properties" ;
+    cov:clauseTitle "1.2.2 Codomain of Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-3-examples-of-properties a cov:Clause ;
+    cov:clauseNumber "1-2-3-examples-of-properties" ;
+    cov:clauseTitle "1.2.3 Examples of Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-4-property-syntax a cov:Clause ;
+    cov:clauseNumber "1-2-4-property-syntax" ;
+    cov:clauseTitle "1.2.4 Property Syntax" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-5-general-category-property a cov:Clause ;
+    cov:clauseNumber "1-2-5-general-category-property" ;
+    cov:clauseTitle "1.2.5 General Category Property" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-core-properties a cov:Clause ;
+    cov:clauseNumber "core-properties" ;
+    cov:clauseTitle "Core Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-6-script-and-script-extensions-properties a cov:Clause ;
+    cov:clauseNumber "1-2-6-script-and-script-extensions-properties" ;
+    cov:clauseTitle "1.2.6 Script and Script Extensions Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-7-age a cov:Clause ;
+    cov:clauseNumber "1-2-7-age" ;
+    cov:clauseTitle "1.2.7 Age" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-2-8-blocks a cov:Clause ;
+    cov:clauseNumber "1-2-8-blocks" ;
+    cov:clauseTitle "1.2.8 Blocks" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-3-subtraction-and-intersection a cov:Clause ;
+    cov:clauseNumber "1-3-subtraction-and-intersection" ;
+    cov:clauseTitle "1.3 Subtraction and Intersection" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-4-simple-word-boundaries a cov:Clause ;
+    cov:clauseNumber "1-4-simple-word-boundaries" ;
+    cov:clauseTitle "1.4 Simple Word Boundaries" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-5-simple-loose-matches a cov:Clause ;
+    cov:clauseNumber "1-5-simple-loose-matches" ;
+    cov:clauseTitle "1.5 Simple Loose Matches" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-6-line-boundaries a cov:Clause ;
+    cov:clauseNumber "1-6-line-boundaries" ;
+    cov:clauseTitle "1.6 Line Boundaries" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-1-7-code-points a cov:Clause ;
+    cov:clauseNumber "1-7-code-points" ;
+    cov:clauseTitle "1.7 Code Points" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-1-canonical-equivalents a cov:Clause ;
+    cov:clauseNumber "2-1-canonical-equivalents" ;
+    cov:clauseTitle "2.1 Canonical Equivalents" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-2-extended-grapheme-clusters-and-character-classes-with-strings a cov:Clause ;
+    cov:clauseNumber "2-2-extended-grapheme-clusters-and-character-classes-with-strings" ;
+    cov:clauseTitle "2.2 Extended Grapheme Clusters and Character Classes with Strings" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-2-1-character-classes-with-strings a cov:Clause ;
+    cov:clauseNumber "2-2-1-character-classes-with-strings" ;
+    cov:clauseTitle "2.2.1 Character Classes with Strings" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-3-default-word-boundaries a cov:Clause ;
+    cov:clauseNumber "2-3-default-word-boundaries" ;
+    cov:clauseTitle "2.3 Default Word Boundaries" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-4-default-case-conversion a cov:Clause ;
+    cov:clauseNumber "2-4-default-case-conversion" ;
+    cov:clauseTitle "2.4 Default Case Conversion" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-5-name-properties a cov:Clause ;
+    cov:clauseNumber "2-5-name-properties" ;
+    cov:clauseTitle "2.5 Name Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-5-1-individually-named-characters a cov:Clause ;
+    cov:clauseNumber "2-5-1-individually-named-characters" ;
+    cov:clauseTitle "2.5.1 Individually Named Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-6-wildcards-in-property-values a cov:Clause ;
+    cov:clauseNumber "2-6-wildcards-in-property-values" ;
+    cov:clauseTitle "2.6 Wildcards in Property Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-7-full-properties a cov:Clause ;
+    cov:clauseNumber "2-7-full-properties" ;
+    cov:clauseTitle "2.7 Full Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-2-8-optional-properties a cov:Clause ;
+    cov:clauseNumber "2-8-optional-properties" ;
+    cov:clauseTitle "2.8 Optional Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-3-tailored-support-level-3 a cov:Clause ;
+    cov:clauseNumber "3-tailored-support-level-3" ;
+    cov:clauseTitle "3 Tailored Support: Level 3" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-annex-a-character-blocks a cov:Clause ;
+    cov:clauseNumber "annex-a-character-blocks" ;
+    cov:clauseTitle "Annex A: Character Blocks" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-annex-b-sample-collation-grapheme-cluster-code a cov:Clause ;
+    cov:clauseNumber "annex-b-sample-collation-grapheme-cluster-code" ;
+    cov:clauseTitle "Annex B: Sample Collation Grapheme Cluster Code" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-annex-c-compatibility-properties a cov:Clause ;
+    cov:clauseNumber "annex-c-compatibility-properties" ;
+    cov:clauseTitle "Annex C: Compatibility Properties" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-annex-d-resolving-character-classes-with-strings-and-complement a cov:Clause ;
+    cov:clauseNumber "annex-d-resolving-character-classes-with-strings-and-complement" ;
+    cov:clauseTitle "Annex D: Resolving Character Classes with Strings and Complement" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-creation-and-unary-operations a cov:Clause ;
+    cov:clauseNumber "creation-and-unary-operations" ;
+    cov:clauseTitle "Creation and Unary Operations" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-binary-operations a cov:Clause ;
+    cov:clauseNumber "binary-operations" ;
+    cov:clauseTitle "Binary Operations" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-annex-e-notation-for-properties-of-strings a cov:Clause ;
+    cov:clauseNumber "annex-e-notation-for-properties-of-strings" ;
+    cov:clauseTitle "Annex E: Notation for Properties of Strings" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-annex-f-parsing-character-classes a cov:Clause ;
+    cov:clauseNumber "annex-f-parsing-character-classes" ;
+    cov:clauseTitle "Annex F. Parsing Character Classes" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-storage a cov:Clause ;
+    cov:clauseNumber "storage" ;
+    cov:clauseTitle "Storage" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-building a cov:Clause ;
+    cov:clauseNumber "building" ;
+    cov:clauseTitle "Building" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-examples a cov:Clause ;
+    cov:clauseNumber "examples" ;
+    cov:clauseTitle "Examples" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-acknowledgments a cov:Clause ;
+    cov:clauseNumber "acknowledgments" ;
+    cov:clauseTitle "Acknowledgments" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+uax18:Clause-modifications a cov:Clause ;
+    cov:clauseNumber "modifications" ;
+    cov:clauseTitle "Modifications" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
