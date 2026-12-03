@@ -1,0 +1,34 @@
+machine Intersect /* Match the position when it is in both character classes. */
+
+sees IntersectCtx
+
+variables
+  subject
+  pattern
+  position
+  phase
+
+invariants
+  @typing_subject subject∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈CodePoint
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔theSubject
+  @init_pattern pattern≔thePattern
+  @init_position position≔mark
+  @init_phase phase≔idle
+  end
+
+  event matchBoth /* The position is in the intersection, so it matches. */
+  where
+  @grd_phase phase=idle
+  @grd_both position∈classA∩classB
+  then
+  @act_phase phase≔matched
+  end
+
+end

@@ -1,0 +1,23 @@
+context MatchCtx /* The subject string, the pattern, and the match position. Not gUFO classes. */
+
+sets
+  Text /* The subject string's carrier. */
+  Pattern /* The pattern's carrier. */
+  Place /* The match position's carrier. */
+  Phase /* idle, matched, or failed. */
+
+constants
+  theSubject
+  thePattern
+  startPos
+  idle
+  matched
+  failed
+
+axioms
+  @subject theSubject∈Text /* One subject string. */
+  @pattern thePattern∈Pattern /* One pattern. */
+  @start startPos∈Place /* The position where a match is attempted. */
+  @phases partition(Phase,{idle},{matched},{failed}) /* The attempt has not run, or it matched, or it failed. */
+
+end

@@ -1,0 +1,26 @@
+context PairCtx /* A surrogate pair counts as one code point. An isolated surrogate is not decided here. */
+
+sets
+  Text
+  Pattern
+  Place
+  Unit /* pair or split. Machine state, not a character. */
+  Phase
+
+constants
+  theSubject
+  thePattern
+  startPos
+  pair
+  split
+  idle
+  counted
+
+axioms
+  @subject theSubject∈Text
+  @pattern thePattern∈Pattern
+  @start startPos∈Place
+  @units partition(Unit,{pair},{split}) /* pair is a leading surrogate followed by a trailing surrogate. split is anything else. */
+  @phases partition(Phase,{idle},{counted})
+
+end

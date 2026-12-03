@@ -1,0 +1,29 @@
+context NewlineCtx /* The eight newline sequences, copied from the ontology and no others. */
+
+sets
+  Text
+  Pattern
+  Newline
+  Phase
+
+constants
+  theSubject
+  thePattern
+  newlineLf
+  newlineVt
+  newlineFf
+  newlineCr
+  newlineNel
+  newlineLineSeparator
+  newlineParagraphSeparator
+  newlineCrlf
+  scanning
+  recognized
+
+axioms
+  @subject theSubject∈Text
+  @pattern thePattern∈Pattern
+  @newlines partition(Newline,{newlineLf},{newlineVt},{newlineFf},{newlineCr},{newlineNel},{newlineLineSeparator},{newlineParagraphSeparator},{newlineCrlf}) /* LF, VT, FF, CR, NEL, line separator, paragraph separator, and CRLF. */
+  @phases partition(Phase,{scanning},{recognized})
+
+end

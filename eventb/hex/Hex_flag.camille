@@ -1,0 +1,42 @@
+machine Hex_flag /* The flag is true exactly when the scalar has been accepted. */
+
+refines Hex
+
+sees HexCtx
+
+variables
+  subject
+  pattern
+  position
+  phase
+  acceptedFlag
+
+invariants
+  @typing_subject subject∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈Place
+  @typing_phase phase∈Phase
+  @typing_acceptedFlag acceptedFlag∈BOOL
+  @glue phase=accepted⇔acceptedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔theSubject
+  @init_pattern pattern≔thePattern
+  @init_position position≔startPos
+  @init_phase phase≔idle
+  @init_acceptedFlag acceptedFlag≔FALSE
+  end
+
+  event accept
+  refines accept
+  where
+  @grd_phase phase=idle
+  @grd_point point∈Scalar
+  then
+  @act_phase phase≔accepted
+  @act_acceptedFlag acceptedFlag≔TRUE
+  end
+
+end

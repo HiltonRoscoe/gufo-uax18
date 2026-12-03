@@ -1,0 +1,508 @@
+@prefix uax18: <https://hiltonroscoe.com/ns/gufo/uax18#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Sentence registry. Not loaded by the reasoner.
+# Imports the Event-B coverage vocabulary only. Does not import the spine,
+# the conformance module, gUFO, or markup.
+# Matching is Camille. The subject string, the pattern, and the match
+# position are machine state. They are not classes in the ontology.
+
+<https://hiltonroscoe.com/ns/gufo/uax18#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Unicode regular expressions Event-B sentences"@en ;
+    rdfs:comment "Sentences of UTS #18 revision 25. Classifications whose clause has a closure document stay in OWL. Matching is a Camille machine. The subject string, the pattern, and the match position are Event-B state. Choices the edition leaves open stay recorded."@en .
+
+# --- left in OWL. Closure document is the conformance module. --------------
+
+uax18:EventB-levels a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-introduction" ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:clauseNumber "3-tailored-support-level-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax18:ConformanceLevel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax18#ConformanceLevel; class: Classification; claim: enumeration. The closure document is https://hiltonroscoe.com/ns/gufo/uax18#conformance. The class is exactly Level 1 and Level 2. Level 3 was withdrawn and is not a member. Each level requires a fixed set of requirement individuals. Nothing in the clause happens before or after."@en .
+
+uax18:EventB-requirements a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax18:ConformanceRequirement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax18#ConformanceRequirement; class: Classification; claim: enumeration. The closure document is https://hiltonroscoe.com/ns/gufo/uax18#conformance. The class is the seventeen named requirements. The partial-claim clause is a member and is not required by either level. The relation is not a phase."@en .
+
+uax18:EventB-rule-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax18:RegularExpressionConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax18#RegularExpressionConformance; class: Classification; claim: enumeration. The closure document is https://hiltonroscoe.com/ns/gufo/uax18#conformance. The class is the one rule-set. The sample syntax and the sample API are not that individual. The clause says an implementation is not required to adopt them."@en .
+
+uax18:EventB-core-properties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "core-properties" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax18:CoreProperty ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax18#CoreProperty; class: Classification; claim: enumeration. The closure document is https://hiltonroscoe.com/ns/gufo/uax18#conformance. The class is exactly Any, Assigned, and ASCII. Assigned still depends on the Unicode version an implementation claims, so no character is a member."@en .
+
+# --- recorded. The edition does not choose one after-state. ----------------
+
+uax18:EventB-caller-normalizes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The closure document is https://hiltonroscoe.com/ns/gufo/uax18#conformance. The clause allows the surrounding system to normalize text before the engine sees it, and it also allows the engine to do that work. It does not choose one of those arrangements. Canonical decomposition is UAX #15, which this ontology does not import."@en .
+
+uax18:EventB-default-setting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The closure document is https://hiltonroscoe.com/ns/gufo/uax18#conformance. A feature may be hidden behind a setting. The clause says no requirement has to be on by default, and it does not choose on or off."@en .
+
+uax18:EventB-sample-syntax a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-1-notation" ;
+    ebcov:clauseNumber "0-1-1-character-classes" ;
+    ebcov:clauseNumber "1-1-hex-notation" ;
+    ebcov:clauseNumber "1-2-4-property-syntax" ;
+    ebcov:clauseNumber "annex-f-parsing-character-classes" ;
+    ebcov:clauseNumber "storage" ;
+    ebcov:clauseNumber "building" ;
+    ebcov:clauseNumber "examples" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with these clause numbers, so there is no closure document. The sample grammar, the hex spelling, and the character-class parser are illustrations. The edition says another spelling or another parser is acceptable."@en .
+
+uax18:EventB-case-closure a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-5-simple-loose-matches" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. Where case-insensitive matching is offered, the edition lists four ways to close character classes under simple case and requires the implementation to say which one it uses. It does not choose one. The case tables are not a class in either document."@en .
+
+uax18:EventB-case-conversion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-default-case-conversion" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. Full case-insensitive matching was removed from this requirement. Where conversion is offered, full default case folding is the floor, and the edition also allows a mixed treatment of literals and classes. The case tables are not a class in either document."@en .
+
+uax18:EventB-line-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-line-boundaries" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. End-of-line matching is described in three ways, the first line may be numbered zero or one, and treating CRLF as one character is not required. Multiline mode is left open. The line-breaking algorithm is UAX #14, which is not imported."@en .
+
+uax18:EventB-newlines a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-line-boundaries" ;
+    ebcov:status "context" ;
+    ebcov:subject uax18:NewlineSequence ;
+    ebcov:rodinComponent "NewlineCtx.buc" ;
+    ebcov:rodinElement "newlines" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax18#NewlineSequence; class: Classification; claim: enumeration. The guard position∈Newline needs the eight sequences. The constants are newlineLf, newlineVt, newlineFf, newlineCr, newlineNel, newlineLineSeparator, newlineParagraphSeparator, and newlineCrlf, and no other. The three end-of-line readings stay recorded."@en .
+
+uax18:EventB-isolated-surrogate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-7-code-points" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. Matching an isolated surrogate is permitted and not required."@en .
+
+
+uax18:EventB-canonical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-canonical-equivalents" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. The edition allows matching after NFD or after NFKD, and it leaves the meaning of an arbitrary-character pattern and of a back-reference open. The decomposition is https://hiltonroscoe.com/ns/gufo/uax15#, which is not imported. The cited UAX #15 edition is not revision 58."@en .
+
+uax18:EventB-hex-normalization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-1-hex-notation-and-normalization" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. Normalizing the input before a match is optional. The form is UAX #15, and https://hiltonroscoe.com/ns/gufo/uax15# is not imported."@en .
+
+uax18:EventB-grapheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-extended-grapheme-clusters-and-character-classes-with-strings" ;
+    ebcov:clauseNumber "2-2-1-character-classes-with-strings" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with these clause numbers, so there is no closure document. Extended grapheme clusters are defined by UAX #29, and the edition also points at CLDR boundaries as the preferred source. It does not choose one. Neither document is imported."@en .
+
+uax18:EventB-word-boundary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-default-word-boundaries" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax29#. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. Default word boundaries are the UAX #29 rules. That ontology is not imported. The repository that would hold it has no ontology."@en .
+
+uax18:EventB-property-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-2-properties" ;
+    ebcov:clauseNumber "1-2-1-domain-of-properties" ;
+    ebcov:clauseNumber "1-2-2-codomain-of-properties" ;
+    ebcov:clauseNumber "1-2-3-examples-of-properties" ;
+    ebcov:clauseNumber "0-1-2-property-examples" ;
+    ebcov:clauseNumber "1-2-5-general-category-property" ;
+    ebcov:clauseNumber "1-2-6-script-and-script-extensions-properties" ;
+    ebcov:clauseNumber "1-2-7-age" ;
+    ebcov:clauseNumber "1-2-8-blocks" ;
+    ebcov:clauseNumber "1-4-simple-word-boundaries" ;
+    ebcov:clauseNumber "2-5-name-properties" ;
+    ebcov:clauseNumber "2-5-1-individually-named-characters" ;
+    ebcov:clauseNumber "2-6-wildcards-in-property-values" ;
+    ebcov:clauseNumber "2-7-full-properties" ;
+    ebcov:clauseNumber "annex-a-character-blocks" ;
+    ebcov:clauseNumber "annex-c-compatibility-properties" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with these clause numbers, so there is no closure document. Property values, names, scripts, blocks, and the Level 1 word test are read from the character database and from UAX #24, UAX #34, and UAX #44. None of those annexes has an ontology in this closure."@en .
+
+uax18:EventB-subtraction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-subtraction-and-intersection" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: rejected. Intersection is the machine uax18:EventB-intersect-match. Set difference is not in the Camille formula language. EventBText.parsePredicate rejects position∈classA∖classB with: not Event-B text at '∖'. The complement of a class that contains strings is an infinite set and is not this formula."@en .
+
+uax18:EventB-full-complement a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-d-resolving-character-classes-with-strings-and-complement" ;
+    ebcov:clauseNumber "creation-and-unary-operations" ;
+    ebcov:clauseNumber "binary-operations" ;
+    ebcov:clauseNumber "2-2-1-character-classes-with-strings" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with these clause numbers, so there is no closure document. Full complement inside a class is optional. An implementation may throw instead of resolving a class that contains strings. The enhanced set and its flag are not a class in either document."@en .
+
+uax18:EventB-optional-properties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-optional-properties" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. Optional properties are read from UTS #10, UTS #35, UTS #39, UTS #46, and UTR #51. Level 1 and Level 2 do not require them. None of those documents is imported."@en .
+
+uax18:EventB-annex-b a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-b-sample-collation-grapheme-cluster-code" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares a class with this clause number, so there is no closure document. The annex was withdrawn with Level 3 and no longer states a collation step."@en .
+
+uax18:EventB-publication a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "unicode-technical-standard-18" ;
+    ebcov:clauseNumber "status" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration. The host individual is declared only in the example module, which is not a closure document. Neither https://hiltonroscoe.com/ns/gufo/uax18# nor https://hiltonroscoe.com/ns/gufo/uax18#conformance declares that individual. The passage names the edition. It has no before-state and no after-state."@en .
+
+# --- machines. Matching is Event-B state. --------------------
+
+uax18:EventB-match-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "MatchCtx.buc" ;
+    ebcov:rodinElement "Text" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the subject string is a carrier set, not an OWL class."@en ; .
+
+uax18:EventB-match-pattern-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "MatchCtx.buc" ;
+    ebcov:rodinElement "Pattern" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the pattern is a carrier set, not an OWL class."@en ; .
+
+uax18:EventB-match-place a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "MatchCtx.buc" ;
+    ebcov:rodinElement "Place" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the match position is a carrier set, not an OWL class."@en ; .
+
+uax18:EventB-match-subject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Match.bum" ;
+    ebcov:rodinElement "subject" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: subject is the subject string."@en ; .
+
+uax18:EventB-match-pattern a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Match.bum" ;
+    ebcov:rodinElement "pattern" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pattern is the pattern."@en ; .
+
+uax18:EventB-match-position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Match.bum" ;
+    ebcov:rodinElement "position" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: position is the match position."@en ; .
+
+uax18:EventB-match-succeed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Match.bum" ;
+    ebcov:rodinElement "succeed" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase≔matched" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle, after phase=matched. The pattern matches the subject at the position."@en ; .
+
+uax18:EventB-match-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Match.bum" ;
+    ebcov:rodinElement "fail" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase≔failed" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle, after phase=failed. The pattern does not match the subject at the position."@en ; .
+
+uax18:EventB-match-succeed-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Match_flag.bum" ;
+    ebcov:rodinElement "succeed" ;
+    ebcov:refines "succeed" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase≔matched" ;
+    ebcov:action "matchedFlag≔TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle, after phase=matched and matchedFlag=TRUE."@en ; .
+
+uax18:EventB-match-fail-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Match_flag.bum" ;
+    ebcov:rodinElement "fail" ;
+    ebcov:refines "fail" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:action "phase≔failed" ;
+    ebcov:action "matchedFlag≔FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle, after phase=failed and matchedFlag=FALSE."@en ; .
+
+uax18:EventB-match-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "0-2-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Match_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=matched⇔matchedFlag=TRUE."@en ; .
+
+uax18:EventB-hex-subject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-hex-notation" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Hex.bum" ;
+    ebcov:rodinElement "subject" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: subject is the subject string."@en ; .
+
+uax18:EventB-hex-pattern a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-hex-notation" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Hex.bum" ;
+    ebcov:rodinElement "pattern" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pattern is the pattern."@en ; .
+
+uax18:EventB-hex-position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-hex-notation" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Hex.bum" ;
+    ebcov:rodinElement "position" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: position is the match position."@en ; .
+
+uax18:EventB-hex-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-hex-notation" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Hex.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "point∈Scalar" ;
+    ebcov:action "phase≔accepted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle and point∈Scalar, after phase=accepted. The escape spelling is not chosen."@en ; .
+
+uax18:EventB-hex-accept-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-hex-notation" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Hex_flag.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:refines "accept" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "point∈Scalar" ;
+    ebcov:action "phase≔accepted" ;
+    ebcov:action "acceptedFlag≔TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle and point∈Scalar, after phase=accepted and acceptedFlag=TRUE."@en ; .
+
+uax18:EventB-hex-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-hex-notation" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Hex_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=accepted⇔acceptedFlag=TRUE."@en ; .
+
+uax18:EventB-intersect-subject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-subtraction-and-intersection" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Intersect.bum" ;
+    ebcov:rodinElement "subject" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: subject is the subject string."@en ; .
+
+uax18:EventB-intersect-pattern a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-subtraction-and-intersection" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Intersect.bum" ;
+    ebcov:rodinElement "pattern" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pattern is the pattern."@en ; .
+
+uax18:EventB-intersect-position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-subtraction-and-intersection" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Intersect.bum" ;
+    ebcov:rodinElement "position" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: position is the match position."@en ; .
+
+uax18:EventB-intersect-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-subtraction-and-intersection" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Intersect.bum" ;
+    ebcov:rodinElement "matchBoth" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "position∈classA∩classB" ;
+    ebcov:action "phase≔matched" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle and position∈classA∩classB, after phase=matched."@en ; .
+
+uax18:EventB-intersect-match-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-subtraction-and-intersection" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Intersect_flag.bum" ;
+    ebcov:rodinElement "matchBoth" ;
+    ebcov:refines "matchBoth" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "position∈classA∩classB" ;
+    ebcov:action "phase≔matched" ;
+    ebcov:action "matchedFlag≔TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle and position∈classA∩classB, after phase=matched and matchedFlag=TRUE."@en ; .
+
+uax18:EventB-intersect-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-subtraction-and-intersection" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Intersect_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=matched⇔matchedFlag=TRUE."@en ; .
+
+uax18:EventB-agree-subject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-5-simple-loose-matches" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Agree.bum" ;
+    ebcov:rodinElement "subject" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: subject is the first subject string."@en ; .
+
+uax18:EventB-agree-pattern a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-5-simple-loose-matches" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Agree.bum" ;
+    ebcov:rodinElement "pattern" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pattern is the pattern."@en ; .
+
+uax18:EventB-agree-position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-5-simple-loose-matches" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Agree.bum" ;
+    ebcov:rodinElement "position" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: position is the match position."@en ; .
+
+uax18:EventB-agree a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-5-simple-loose-matches" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Agree.bum" ;
+    ebcov:rodinElement "agree" ;
+    ebcov:guard "phase=unchecked" ;
+    ebcov:guard "equivalent=TRUE" ;
+    ebcov:action "phase≔agreed" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=unchecked and equivalent=TRUE, after phase=agreed. No normalization form is chosen."@en ; .
+
+uax18:EventB-agree-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-5-simple-loose-matches" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Agree_flag.bum" ;
+    ebcov:rodinElement "agree" ;
+    ebcov:refines "agree" ;
+    ebcov:guard "phase=unchecked" ;
+    ebcov:guard "equivalent=TRUE" ;
+    ebcov:action "phase≔agreed" ;
+    ebcov:action "agreedFlag≔TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=unchecked and equivalent=TRUE, after phase=agreed and agreedFlag=TRUE."@en ; .
+
+uax18:EventB-agree-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-5-simple-loose-matches" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Agree_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=agreed⇔agreedFlag=TRUE."@en ; .
+
+uax18:EventB-newline-subject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-line-boundaries" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Newline.bum" ;
+    ebcov:rodinElement "subject" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: subject is the subject string."@en ; .
+
+uax18:EventB-newline-pattern a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-line-boundaries" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Newline.bum" ;
+    ebcov:rodinElement "pattern" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pattern is the pattern."@en ; .
+
+uax18:EventB-newline-position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-line-boundaries" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Newline.bum" ;
+    ebcov:rodinElement "position" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: position is the match position and a newline sequence."@en ; .
+
+uax18:EventB-newline-recognize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-line-boundaries" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Newline.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "position∈Newline" ;
+    ebcov:action "phase≔recognized" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=scanning and position∈Newline, after phase=recognized."@en ; .
+
+uax18:EventB-newline-recognize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-line-boundaries" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Newline_flag.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:refines "recognize" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "position∈Newline" ;
+    ebcov:action "phase≔recognized" ;
+    ebcov:action "recognizedFlag≔TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=scanning and position∈Newline, after phase=recognized and recognizedFlag=TRUE."@en ; .
+
+uax18:EventB-newline-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-line-boundaries" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Newline_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=recognized⇔recognizedFlag=TRUE."@en ; .
+
+uax18:EventB-pair-subject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-7-code-points" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Pair.bum" ;
+    ebcov:rodinElement "subject" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: subject is the subject string."@en ; .
+
+uax18:EventB-pair-pattern a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-7-code-points" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Pair.bum" ;
+    ebcov:rodinElement "pattern" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pattern is the pattern."@en ; .
+
+uax18:EventB-pair-position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-7-code-points" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Pair.bum" ;
+    ebcov:rodinElement "position" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: position is the match position."@en ; .
+
+uax18:EventB-pair-count a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-7-code-points" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Pair.bum" ;
+    ebcov:rodinElement "countPair" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "units=pair" ;
+    ebcov:action "phase≔counted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle and units=pair, after phase=counted. The pair counts as one code point. An isolated surrogate is not this event."@en ; .
+
+uax18:EventB-pair-count-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-7-code-points" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Pair_flag.bum" ;
+    ebcov:rodinElement "countPair" ;
+    ebcov:refines "countPair" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "units=pair" ;
+    ebcov:action "phase≔counted" ;
+    ebcov:action "countedFlag≔TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=idle and units=pair, after phase=counted and countedFlag=TRUE."@en ; .
+
+uax18:EventB-pair-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-7-code-points" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Pair_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=counted⇔countedFlag=TRUE."@en ; .

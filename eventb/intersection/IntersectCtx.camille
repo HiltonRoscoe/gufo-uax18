@@ -1,0 +1,27 @@
+context IntersectCtx /* A position in both character classes matches. The classes are not an imported property. */
+
+sets
+  Text
+  Pattern
+  CodePoint
+  Phase
+
+constants
+  theSubject
+  thePattern
+  classA
+  classB
+  mark
+  idle
+  matched
+
+axioms
+  @subject theSubject∈Text
+  @pattern thePattern∈Pattern
+  @classA classA⊆CodePoint
+  @classB classB⊆CodePoint
+  @markCarrier mark∈CodePoint /* The match position is a code point. */
+  @mark mark∈classA∩classB /* That code point is in both classes. */
+  @phases partition(Phase,{idle},{matched})
+
+end

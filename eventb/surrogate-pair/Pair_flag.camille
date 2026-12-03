@@ -1,0 +1,45 @@
+machine Pair_flag /* The flag is true exactly when the pair has been counted as one code point. */
+
+refines Pair
+
+sees PairCtx
+
+variables
+  subject
+  pattern
+  position
+  units
+  phase
+  countedFlag
+
+invariants
+  @typing_subject subject∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈Place
+  @typing_units units∈Unit
+  @typing_phase phase∈Phase
+  @typing_countedFlag countedFlag∈BOOL
+  @glue phase=counted⇔countedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔theSubject
+  @init_pattern pattern≔thePattern
+  @init_position position≔startPos
+  @init_units units≔pair
+  @init_phase phase≔idle
+  @init_countedFlag countedFlag≔FALSE
+  end
+
+  event countPair
+  refines countPair
+  where
+  @grd_phase phase=idle
+  @grd_units units=pair
+  then
+  @act_phase phase≔counted
+  @act_countedFlag countedFlag≔TRUE
+  end
+
+end

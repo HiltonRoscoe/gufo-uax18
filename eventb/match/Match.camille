@@ -1,0 +1,40 @@
+machine Match /* A pattern matches the subject at the position, or it does not. */
+
+sees MatchCtx
+
+variables
+  subject /* The subject string. */
+  pattern /* The pattern. */
+  position /* The match position. */
+  phase /* Whether the attempt has run. */
+
+invariants
+  @typing_subject subject∈Text /* The subject is a string. */
+  @typing_pattern pattern∈Pattern /* The pattern is a pattern. */
+  @typing_position position∈Place /* The position is a position in the subject. */
+  @typing_phase phase∈Phase /* The phase is one of the three constants. */
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔theSubject
+  @init_pattern pattern≔thePattern
+  @init_position position≔startPos
+  @init_phase phase≔idle
+  end
+
+  event succeed /* The pattern matches the subject at the position. */
+  where
+  @grd_phase phase=idle
+  then
+  @act_phase phase≔matched
+  end
+
+  event fail /* The pattern does not match the subject at the position. */
+  where
+  @grd_phase phase=idle
+  then
+  @act_phase phase≔failed
+  end
+
+end

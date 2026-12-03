@@ -1,0 +1,42 @@
+machine Newline_flag /* The flag is true exactly when the newline sequence was recognized. */
+
+refines Newline
+
+sees NewlineCtx
+
+variables
+  subject
+  pattern
+  position
+  phase
+  recognizedFlag
+
+invariants
+  @typing_subject subject∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈Newline
+  @typing_phase phase∈Phase
+  @typing_recognizedFlag recognizedFlag∈BOOL
+  @glue phase=recognized⇔recognizedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔theSubject
+  @init_pattern pattern≔thePattern
+  @init_position position≔newlineLf
+  @init_phase phase≔scanning
+  @init_recognizedFlag recognizedFlag≔FALSE
+  end
+
+  event recognize
+  refines recognize
+  where
+  @grd_phase phase=scanning
+  @grd_position position∈Newline
+  then
+  @act_phase phase≔recognized
+  @act_recognizedFlag recognizedFlag≔TRUE
+  end
+
+end
