@@ -1,0 +1,25 @@
+context HexCtx /* A scalar value can be named. The spelling of the escape is not fixed. */
+
+sets
+  Text
+  Pattern
+  Place
+  Scalar
+  Phase
+
+constants
+  theSubject
+  thePattern
+  startPos
+  point
+  idle
+  accepted
+
+axioms
+  @subject theSubject∈Text
+  @pattern thePattern∈Pattern
+  @start startPos∈Place
+  @point point∈Scalar /* A code point the hex mechanism can name. */
+  @phases partition(Phase,{idle},{accepted})
+
+end

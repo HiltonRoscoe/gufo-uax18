@@ -1,0 +1,34 @@
+machine Newline /* Recognize a newline sequence at the match position. */
+
+sees NewlineCtx
+
+variables
+  subject
+  pattern
+  position
+  phase
+
+invariants
+  @typing_subject subject∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈Newline /* The position is one of the eight sequences. */
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔theSubject
+  @init_pattern pattern≔thePattern
+  @init_position position≔newlineLf
+  @init_phase phase≔scanning
+  end
+
+  event recognize /* The position is a newline sequence, so the line boundary is recognized. */
+  where
+  @grd_phase phase=scanning
+  @grd_position position∈Newline
+  then
+  @act_phase phase≔recognized
+  end
+
+end

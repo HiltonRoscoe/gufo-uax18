@@ -1,0 +1,40 @@
+machine Agree /* If the two subjects are equivalent, the pattern matches one exactly when it matches the other. */
+
+sees AgreeCtx
+
+variables
+  subject
+  other
+  pattern
+  position
+  equivalent
+  phase
+
+invariants
+  @typing_subject subject∈Text
+  @typing_other other∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈Place
+  @typing_equivalent equivalent∈BOOL
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔stringS
+  @init_other other≔stringT
+  @init_pattern pattern≔thePattern
+  @init_position position≔startPos
+  @init_equivalent equivalent≔TRUE
+  @init_phase phase≔unchecked
+  end
+
+  event agree /* The match results are the same. */
+  where
+  @grd_phase phase=unchecked
+  @grd_equivalent equivalent=TRUE
+  then
+  @act_phase phase≔agreed
+  end
+
+end

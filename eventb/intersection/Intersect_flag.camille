@@ -1,0 +1,42 @@
+machine Intersect_flag /* The flag is true exactly when the intersection match has succeeded. */
+
+refines Intersect
+
+sees IntersectCtx
+
+variables
+  subject
+  pattern
+  position
+  phase
+  matchedFlag
+
+invariants
+  @typing_subject subject∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈CodePoint
+  @typing_phase phase∈Phase
+  @typing_matchedFlag matchedFlag∈BOOL
+  @glue phase=matched⇔matchedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔theSubject
+  @init_pattern pattern≔thePattern
+  @init_position position≔mark
+  @init_phase phase≔idle
+  @init_matchedFlag matchedFlag≔FALSE
+  end
+
+  event matchBoth
+  refines matchBoth
+  where
+  @grd_phase phase=idle
+  @grd_both position∈classA∩classB
+  then
+  @act_phase phase≔matched
+  @act_matchedFlag matchedFlag≔TRUE
+  end
+
+end

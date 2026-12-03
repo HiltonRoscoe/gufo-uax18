@@ -1,0 +1,48 @@
+machine Agree_flag /* The flag is true exactly when the two match results have been recorded as the same. */
+
+refines Agree
+
+sees AgreeCtx
+
+variables
+  subject
+  other
+  pattern
+  position
+  equivalent
+  phase
+  agreedFlag
+
+invariants
+  @typing_subject subject∈Text
+  @typing_other other∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈Place
+  @typing_equivalent equivalent∈BOOL
+  @typing_phase phase∈Phase
+  @typing_agreedFlag agreedFlag∈BOOL
+  @glue phase=agreed⇔agreedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔stringS
+  @init_other other≔stringT
+  @init_pattern pattern≔thePattern
+  @init_position position≔startPos
+  @init_equivalent equivalent≔TRUE
+  @init_phase phase≔unchecked
+  @init_agreedFlag agreedFlag≔FALSE
+  end
+
+  event agree
+  refines agree
+  where
+  @grd_phase phase=unchecked
+  @grd_equivalent equivalent=TRUE
+  then
+  @act_phase phase≔agreed
+  @act_agreedFlag agreedFlag≔TRUE
+  end
+
+end

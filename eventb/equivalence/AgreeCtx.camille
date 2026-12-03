@@ -1,0 +1,24 @@
+context AgreeCtx /* Two subject strings and one pattern. Equivalence is a flag, not a normalization form. */
+
+sets
+  Text
+  Pattern
+  Place
+  Phase
+
+constants
+  stringS
+  stringT
+  thePattern
+  startPos
+  unchecked
+  agreed
+
+axioms
+  @s stringS∈Text
+  @t stringT∈Text
+  @pattern thePattern∈Pattern
+  @start startPos∈Place
+  @phases partition(Phase,{unchecked},{agreed})
+
+end

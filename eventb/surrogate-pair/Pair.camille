@@ -1,0 +1,37 @@
+machine Pair /* Count a surrogate pair as one code point at the match position. */
+
+sees PairCtx
+
+variables
+  subject
+  pattern
+  position
+  units
+  phase
+
+invariants
+  @typing_subject subject∈Text
+  @typing_pattern pattern∈Pattern
+  @typing_position position∈Place
+  @typing_units units∈Unit
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_subject subject≔theSubject
+  @init_pattern pattern≔thePattern
+  @init_position position≔startPos
+  @init_units units≔pair
+  @init_phase phase≔idle
+  end
+
+  event countPair /* The two units at the position are one code point. */
+  where
+  @grd_phase phase=idle
+  @grd_units units=pair
+  then
+  @act_phase phase≔counted
+  end
+
+end
